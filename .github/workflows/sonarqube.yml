@@ -18,6 +18,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      # Installs dependencies so the TypeScript analysis can resolve the Astro tsconfig.
+      - run: npm ci
       - uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
