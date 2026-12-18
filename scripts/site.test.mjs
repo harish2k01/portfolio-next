@@ -35,6 +35,16 @@ test("all generated pages have document metadata and one primary heading", () =>
     assert.match(html, /<title>[^<]+<\/title>/, file);
     assert.match(html, /<meta name="description" content="[^"]+"/, file);
     assert.match(html, /<link rel="canonical" href="https?:\/\//, file);
+    assert.match(
+      html,
+      /<meta property="og:image" content="https?:\/\/[^"]+\/og\.png"/,
+      file,
+    );
+    assert.match(
+      html,
+      /<meta name="twitter:card" content="summary_large_image"/,
+      file,
+    );
     const ids = attrs(html, "id");
     assert.equal(new Set(ids).size, ids.length, `Duplicate IDs: ${file}`);
   }

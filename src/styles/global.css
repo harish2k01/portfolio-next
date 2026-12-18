@@ -166,6 +166,9 @@ input:focus-visible {
   padding: 8px 16px;
   border-radius: 5px;
 }
+.navigation .nav-contact[aria-current] {
+  border-color: var(--accent);
+}
 .menu-button {
   display: none;
   background: transparent;
@@ -1483,6 +1486,8 @@ details[open] > summary svg {
   }
   .site-footer {
     flex-wrap: wrap;
+    /* Room for the floating DeLorean so it never covers the footer links. */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
   .footer-note {
     order: 3;
@@ -1693,6 +1698,16 @@ details[open] > summary svg {
   .not-found {
     padding-top: 75px;
     padding-bottom: 90px;
+  }
+}
+@media (max-width: 520px) {
+  /* Full-width primary action, with both profile links together beneath it. */
+  .hero-actions .button-primary {
+    flex: 1 0 100%;
+  }
+  .hero-actions {
+    column-gap: 28px;
+    row-gap: 18px;
   }
 }
 @media (max-width: 380px) {

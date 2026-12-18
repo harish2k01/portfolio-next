@@ -87,6 +87,27 @@ import Icon from "./Icon.astro";
 
 <script>
   const machine = document.querySelector<HTMLElement>(".time-machine");
+  const hero = document.querySelector(".hero");
+  if (machine && hero) {
+    const phone = matchMedia("(max-width: 760px)");
+    let heroVisible = false;
+    const update = () =>
+      machine.toggleAttribute(
+        "data-tucked",
+        phone.matches &&
+          heroVisible &&
+          !machine.contains(document.activeElement),
+      );
+    new IntersectionObserver(
+      ([entry]) => {
+        heroVisible = entry.isIntersecting;
+        update();
+      },
+      { rootMargin: "0px 0px -35% 0px" },
+    ).observe(hero);
+    phone.addEventListener("change", update);
+    machine.addEventListener("focusin", update);
+  }
   const pause = document.querySelector<HTMLButtonElement>(".flight-toggle");
   if (machine && pause) {
     const setPaused = (paused: boolean) => {
@@ -346,12 +367,29 @@ import Icon from "./Icon.astro";
       right: max(10px, env(safe-area-inset-right));
       bottom: max(10px, env(safe-area-inset-bottom));
     }
+    .time-machine {
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0s linear 0s;
+    }
+    /* On phones the hero fills the screen; arrive once the visitor scrolls on. */
+    .time-machine[data-tucked] {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0s linear 0.3s;
+    }
     .time-machine-launcher {
-      --frame-width: 96px;
+      --frame-width: 78px;
+      padding: 4px;
     }
     .time-capsule {
       right: 16px;
-      bottom: calc(94px + env(safe-area-inset-bottom));
+      bottom: calc(80px + env(safe-area-inset-bottom));
       max-height: calc(100dvh - 120px);
     }
   }
