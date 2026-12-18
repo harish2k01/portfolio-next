@@ -17,7 +17,8 @@
     "prebuild": "node scripts/blog.mjs",
     "blog:refresh": "node scripts/blog.mjs --strict",
     "test:unit": "node --test tests/*.test.mjs",
-    "asset:delorean": "node scripts/render-delorean.mjs"
+    "asset:delorean": "node scripts/render-delorean.mjs",
+    "asset:og": "node scripts/render-og.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.0",
