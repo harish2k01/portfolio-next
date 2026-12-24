@@ -20,7 +20,7 @@ defaults:
 jobs:
   release:
     if: github.ref == 'refs/heads/main' || github.event_name == 'release'
-    runs-on: portfolio-next-runner
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: read
