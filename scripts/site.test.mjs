@@ -114,7 +114,7 @@ test("the static site stays small and does not hydrate a framework", async () =>
     );
     assert.equal(
       attrs(tracker, "data-domains")[0],
-      "harish2k01.xyz",
+      "harish2k01.xyz,v2.harish2k01.xyz",
       "Local previews must not send pageviews",
     );
     assert.match(tracker, /\sdefer(?:\s|>|=)/);
