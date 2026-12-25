@@ -30,7 +30,7 @@ npm run preview   # preview the production build
 - Canonical metadata, sitemap, robots.txt, custom favicon, and a real 404 document.
 - Docker, NGINX, Compose, PR-label semantic releases, and content-aware GHCR refreshes.
 
-The site serves static HTML without a contact-form backend or client-side framework. Fonts are bundled locally. The shared layout loads a deferred Umami tracker from `umami.harish2k01.xyz`, limited to `harish2k01.xyz` so local previews do not record visits. This is the only external JavaScript; the local JavaScript budget excludes the separately loaded tracker.
+The site serves static HTML without a contact-form backend or client-side framework. Fonts are bundled locally. The shared layout loads a deferred Umami tracker from `umami.harish2k01.xyz`, limited to `harish2k01.xyz` and `v2.harish2k01.xyz` so local previews do not record visits. This is the only external JavaScript; the local JavaScript budget excludes the separately loaded tracker.
 
 ## Edit the content
 
