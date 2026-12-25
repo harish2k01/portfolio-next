@@ -114,8 +114,19 @@ test("the static site stays small and does not hydrate a framework", async () =>
     );
     assert.equal(
       attrs(tracker, "data-domains")[0],
-      "harish2k01.xyz,v2.harish2k01.xyz",
+      "harish2k01.xyz,www.harish2k01.xyz,v2.harish2k01.xyz",
       "Local previews must not send pageviews",
+    );
+    for (const [name, value] of [
+      ["data-performance", "true"],
+      ["data-errors", "true"],
+      ["data-before-send", "umamiBeforeSend"],
+    ])
+      assert.equal(attrs(tracker, name)[0], value);
+    const filter = html.indexOf("window.umamiBeforeSend =");
+    assert.ok(
+      filter > 0 && filter < html.indexOf(tracker),
+      "The crawler filter must be defined before the tracker loads",
     );
     assert.match(tracker, /\sdefer(?:\s|>|=)/);
     assert.ok(

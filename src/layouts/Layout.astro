@@ -69,12 +69,33 @@ const nav = [
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Umami setup: ignore known crawlers and count clicks on links to other sites.
+      // The crawlers look like normal Chrome but always report these screen sizes.
+      window.umamiBeforeSend = function (type, payload) {
+        var crawlers = ["800x600", "1280x1200", "1366x1366", "1600x1600"];
+        return crawlers.includes(payload.screen) ? false : payload;
+      };
+      addEventListener(
+        "click",
+        function (event) {
+          var link = event.target.closest && event.target.closest("a[href]");
+          if (!link || !/^https?:$/.test(link.protocol)) return;
+          if (link.host === location.host || !window.umami) return;
+          window.umami.track("outbound-link", { url: link.href });
+        },
+        true,
+      );
+    </script>
     <script
       is:inline
       defer
       src="https://umami.harish2k01.xyz/script.js"
       data-website-id="674d53a6-4ee7-4806-add2-b53dd17d2f6c"
-      data-domains="harish2k01.xyz,v2.harish2k01.xyz"></script>
+      data-domains="harish2k01.xyz,www.harish2k01.xyz,v2.harish2k01.xyz"
+      data-performance="true"
+      data-errors="true"
+      data-before-send="umamiBeforeSend"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
