@@ -114,7 +114,7 @@ test("the static site stays small and does not hydrate a framework", async () =>
     );
     assert.equal(
       attrs(tracker, "data-domains")[0],
-      "harish2k01.xyz,www.harish2k01.xyz,v2.harish2k01.xyz",
+      "v2.harish2k01.xyz",
       "Local previews must not send pageviews",
     );
     for (const [name, value] of [
@@ -157,7 +157,7 @@ test("all existing portfolio projects and career milestones remain discoverable"
 test("robots and sitemap use the same deployment origin", async () => {
   const robots = await readFile(path.join(root, "robots.txt"), "utf8");
   const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
-  const origin = process.env.SITE_URL || "https://harish2k01.xyz";
+  const origin = process.env.SITE_URL || "https://v2.harish2k01.xyz";
   assert.ok(robots.includes(new URL("/sitemap.xml", origin).href));
   assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
   assert.ok(!sitemap.includes("/404"));

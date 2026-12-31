@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
 RUN npm ci
 COPY . .
-ARG SITE_URL=https://harish2k01.xyz
+ARG SITE_URL=https://v2.harish2k01.xyz
 ENV SITE_URL=$SITE_URL
 # The publisher prepares a validated RSS snapshot before the Docker build.
 ENV BLOG_MODE=snapshot
