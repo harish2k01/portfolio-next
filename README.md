@@ -1,8 +1,8 @@
 # Harish · Portfolio
 
-A personal portfolio for Harish Thangadurai, Site Reliability Engineer at NielsenIQ. Built from scratch with Astro, TypeScript, and custom CSS. Fully static output, locally served fonts, an optimized portrait, and a small amount of framework-free JavaScript.
+A personal portfolio for Harish Thangadurai, Site Reliability Engineer at NielsenIQ. Version two, kept online at its own address; the current one is [portfolio-v3](https://github.com/harish2k01/portfolio-v3). Built from scratch with Astro, TypeScript, and custom CSS. Fully static output, locally served fonts, an optimized portrait, and a small amount of framework-free JavaScript.
 
-[Visit the portfolio](https://harish2k01.xyz) · [Previous portfolio](https://v1.harish2k01.xyz)
+[Visit this version](https://v2.harish2k01.xyz) · [First version](https://v1.harish2k01.xyz) · [Current portfolio](https://harish2k01.xyz)
 
 ## Run locally
 
@@ -30,7 +30,7 @@ npm run preview   # preview the production build
 - Canonical metadata, sitemap, robots.txt, custom favicon, and a real 404 document.
 - Docker, NGINX, Compose, PR-label semantic releases, and content-aware GHCR refreshes.
 
-The site serves static HTML without a contact-form backend or client-side framework. Fonts are bundled locally. The shared layout loads a deferred Umami tracker from `umami.harish2k01.xyz`, limited to `harish2k01.xyz`, `www` and `v2` so local previews do not record visits. It also reports web vitals, JavaScript errors and clicks on links to other sites, and ignores a few known crawlers. This is the only external JavaScript; the local JavaScript budget excludes the separately loaded tracker.
+The site serves static HTML without a contact-form backend or client-side framework. Fonts are bundled locally. The shared layout loads a deferred Umami tracker from `umami.harish2k01.xyz`, limited to `v2.harish2k01.xyz` so local previews do not record visits. It also reports web vitals, JavaScript errors and clicks on links to other sites, and ignores a few known crawlers. This is the only external JavaScript; the local JavaScript budget excludes the separately loaded tracker.
 
 ## Edit the content
 
@@ -53,7 +53,7 @@ Tech Bytes and Medium profile links remain visible. No feed request runs in the 
 
 ## Build for your domain
 
-The default canonical origin is `https://harish2k01.xyz`. To change it, set `SITE_URL` in the build process or update `astro.config.mjs`.
+The default canonical origin is `https://v2.harish2k01.xyz`. To change it, set `SITE_URL` in the build process or update `astro.config.mjs`.
 
 ```sh
 SITE_URL=https://your-domain.example npm run build
@@ -81,7 +81,7 @@ Build/run without Compose:
 
 ```sh
 npm run blog:refresh
-docker build --build-arg SITE_URL=https://harish2k01.xyz -t portfolio-next:local .
+docker build --build-arg SITE_URL=https://v2.harish2k01.xyz -t portfolio-next:local .
 docker run -d --name portfolio-next -p 8080:8080 portfolio-next:local
 ```
 

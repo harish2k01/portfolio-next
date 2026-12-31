@@ -8,13 +8,14 @@ For local builds and Docker commands, see [README.md](README.md). Release and im
 
 | Component            | Repository or configuration                       | Purpose                                               |
 | -------------------- | ------------------------------------------------- | ----------------------------------------------------- |
-| Current website      | `harish2k01/portfolio-next`                       | Serves `harish2k01.xyz`                               |
-| Previous website     | `harish2k01/Portfolio`                            | Serves `v1.harish2k01.xyz` independently              |
+| This website         | `harish2k01/portfolio-next`                       | Serves `v2.harish2k01.xyz`                            |
+| Current website      | `harish2k01/portfolio-v3`                         | Serves `harish2k01.xyz`                               |
+| First website        | `harish2k01/Portfolio`                            | Serves `v1.harish2k01.xyz` independently              |
 | Helm chart           | `harish2k01/helm-charts`, `charts/portfolio-next` | Packages the Kubernetes application                   |
 | GitOps configuration | `harish2k01/homelab-ops`                          | Stores the Argo CD application and environment values |
 | CI runner            | `portfolio-next-runner` ARC scale set             | Runs validation, publishing, and deployment updates   |
 
-The current website runs as service `portfolio-next` in namespace `portfolio`. NGINX listens on container port 8080; the service exposes port 80. The previous website uses the separate `portfolio-prod` service.
+This website runs as service `portfolio-next` in namespace `portfolio`. NGINX listens on container port 8080; the service exposes port 80. The other two use the separate `portfolio-v3` and `portfolio-prod` services.
 
 ## Workflow configuration
 
